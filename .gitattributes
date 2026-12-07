@@ -1,3 +1,5 @@
+/.bs_rules export-ignore
+
 # AI assistant tooling — must not ship in src.rpm or binary packages
 /.agents export-ignore
 /.claude export-ignore
