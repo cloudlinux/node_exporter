@@ -1,4 +1,1 @@
-tar-ignore
 tar-ignore = .bs_rules
-extend-diff-ignore = (^|/)[.]bs_rules$
-diff-ignore
