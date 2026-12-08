@@ -5,7 +5,7 @@ Autoreq: 0
 
 Name: cl-node-exporter
 Version: 1.2.2
-Release: 1%{dist}.cloudlinux
+Release: 2%{dist}.cloudlinux
 Summary: CL Node Exporter tool
 License: Apache License, Version 2.0
 Group: System Environment/Base
@@ -38,12 +38,12 @@ This package provides end-to-end tests for Node Exporter tool
 %build
 # download new version of Go compiler
 %ifarch x86_64 amd64 ia32e
-curl https://dl.google.com/go/go1.27.4.linux-amd64.tar.gz --output %{_tmppath}/go.tar.gz
+curl https://dl.google.com/go/go1.27.5.linux-amd64.tar.gz --output %{_tmppath}/go.tar.gz
 %else
-curl https://dl.google.com/go/go1.27.4.linux-386.tar.gz --output %{_tmppath}/go.tar.gz
+curl https://dl.google.com/go/go1.27.5.linux-386.tar.gz --output %{_tmppath}/go.tar.gz
 %endif
 tar xzf %{_tmppath}/go.tar.gz -C %{_tmppath}
-export PATH=$PATH:%{_tmppath}/go/bin
+export PATH=%{_tmppath}/go/bin:$PATH
 export GOROOT=%{_tmppath}/go
 export GOPATH=%{_tmppath}
 make build
@@ -95,6 +95,9 @@ exit 0
 
 
 %changelog
+
+* Mon Dec 07 2026 Roman Krompets <rkrompets@cloudlinux.com> 1.2.2-2
+- CLOS-10451: Update the Go build toolchain
 
 * Mon Nov 23 2026 Roman Krompets <rkrompets@cloudlinux.com> 1.2.2-1
 - CLOS-9230: Sync repository with upstream (v1.13.1)
