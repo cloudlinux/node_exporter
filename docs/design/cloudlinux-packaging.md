@@ -43,7 +43,7 @@ the exact binary that ships, including the CloudLinux unix-socket mode (see
 Both packages download and use a pinned upstream Go toolchain at build time
 rather than relying on the distro's `golang` package:
 
-- **Pinned version: `go1.27.4`.** Hard-coded in both `node_exporter.spec`
+- **Pinned version.** See `node_exporter.spec`
   (`%build` section) and `debian/rules` (`override_dh_auto_build`). It must
   be at least the `go` directive in `go.mod` (`1.26.0` at upstream v1.13.1):
   with an older toolchain the go command's default `GOTOOLCHAIN=auto`
@@ -51,13 +51,13 @@ rather than relying on the distro's `golang` package:
   1.2.1 package pinned `go1.24.0` but its binary reports `go1.25.0`). The
   pin follows the Go line upstream builds releases with (`.promu.yml`,
   `setup-go` in `.github/workflows/ci.yml`), at its latest patch release.
-- **Source:** `https://dl.google.com/go/go1.27.4.linux-<arch>.tar.gz`
+- **Source:** `https://dl.google.com/go/go<version>.linux-<arch>.tar.gz`
   (`amd64`; the spec's non-x86_64 branch fetches `386`). The archive is not
   checksum-verified by the recipes; the published SHA-256 values are listed
   at `https://go.dev/dl/?mode=json`.
 - **Location:** extracted to `%{_tmppath}/go` (RPM) or `/tmp/go` (deb).
-- The pinned toolchain is appended to `PATH` in the spec (a `go` already on
-  the builder's `PATH` would win) and prepended in `debian/rules`.
+- Both recipes prepend the pinned toolchain to `PATH` so it takes precedence
+  over a Go installation on the builder.
 - Go modules are not vendored: `make build` / `make test` download them
   from the Go module proxy, and `make build` downloads `promu` from GitHub,
   so build workers need internet access.
