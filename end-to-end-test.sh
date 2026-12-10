@@ -211,7 +211,10 @@ for flag in ${collector_flags}; do
     continue
   fi
   # If the flag is associated with an enabled-list collector, include it.
-  if echo "${supported_enabled_collectors} ${supported_disabled_collectors}" | grep -q -w "${collector}"; then
+  # A here-string, not `echo | grep -q`: grep -q exits on the first match while
+  # echo may still be writing (bash writes it line by line), and with pipefail
+  # echo's SIGPIPE (141) fails the test, silently dropping the flag.
+  if grep -q -w "${collector}" <<< "${supported_enabled_collectors} ${supported_disabled_collectors}"; then
     _filtered_collector_flags="${_filtered_collector_flags} ${flag}"
   fi
 done
@@ -252,7 +255,7 @@ done
 ignored_flags=""
 for flag in ${collector_flags}; do
   flag=$(echo "${flag}" | tr -d " ")
-  if ! echo "${filtered_collector_flags}" | grep -q -F -- "${flag}" > /dev/null 2>&1; then
+  if ! grep -q -F -- "${flag}" <<< "${filtered_collector_flags}" > /dev/null 2>&1; then
     ignored_flags="${ignored_flags} ${flag}"
   fi
 done
